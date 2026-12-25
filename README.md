@@ -61,56 +61,6 @@ tcpsim trace       # packet-level trace of a small transfer
 ```text
 TCP Reliable Transport Simulator — demo (fictional payload, seeded lossy channel)
 fixed window=4: delivered 310/310 bytes [OK] in 77 ticks | packets sent 38 (retransmissions 18, timeouts 5) | duplicates suppressed 10 | corrupted dropped 2 | goodput 4.03 bytes/tick
-AIMD window   : delivered 310/310 bytes [OK] in 112 ticks | packets sent 310/310 bytes [OK] in 112 ticks | packets sent 34 (retransmissions 14, timeouts 7) | duplicates suppressed 8 | corrupted dropped 1 | goodput 2.77 bytes/tick
-wrote outputs/fixed_window.svg and outputs/aimd_window.svg
-```
-
-```text
-TCP Reliable Transport Simulator — seeded benchmark
-payload: 310 bytes | seed 42
-fixed window: 77 ticks, 38 packets sent, 18 retransmissions, goodput 4.03 bytes/tick
-AIMD window:  112 ticks, 34 packets sent, 14 retransmissions, goodput 2.77 bytes/tick
-  PASS  fixed_delivers_exactly
-  PASS  of 4)
-- **An honest congestion comparison, reported either way.** On the
-  bundled demo channel (310 bytes, seed 42) the fixed window of 4
-  finishes in 77 ticks (goodput 4.03 bytes/tick, 38 packets sent),
-  while AIMD takes 112 ticks (2.77 bytes/tick) but sends fewer
-  packets (34). AIMD starts at window 1 and halves on every timeout,
-  so on this short, lossy transfer it is slower — the benchmark
-  prints both numbers instead of hiding that.
-- **CRC from scratch, pinned to the standard.** CRC-16/CCITT-FALSE
-  (polynomial 0x1021, init 0xFFFF) with a table built in code; the
-  test suite pins the standard check value (`b"123456789"` → 0x29B1).
-- **A packet-level trace.** `tcpsim trace` prints every send,
-  retransmission, duplicate suppression and cumulative ACK for a
-  small transfer, and the demo writes window-over-time charts as
-  standalone SVG files — text-friendly, no binary assets committed.
-
-## Quick start
-
-```bash
-python -m venv .venv
-.venv/bin/pip install -r requirements.txt   # pytest only; runtime is stdlib
-.venv/bin/python -m pytest                  # run the test suite (40 tests)
-python examples/demo.py                     # fixed window vs AIMD demo
-python examples/benchmark.py                # seeded correctness benchmark (6 gates)
-```
-
-Or use the CLI directly (after `pip install -e .`, or with `src` on
-`PYTHONPATH`):
-
-```bash
-tcpsim demo        # compare fixed window vs AIMD, write SVG charts to outputs/
-tcpsim benchmark   # seeded correctness benchmark (6 gates)
-tcpsim trace       # packet-level trace of a small transfer
-```
-
-## Example output
-
-```text
-TCP Reliable Transport Simulator — demo (fictional payload, seeded lossy channel)
-fixed window=4: delivered 310/310 bytes [OK] in 77 ticks | packets sent 38 (retransmissions 18, timeouts 5) | duplicates suppressed 10 | corrupted dropped 2 | goodput 4.03 bytes/tick
 AIMD window   : delivered 310/310 bytes [OK] in 112 ticks | packets sent 34 (retransmissions 14, timeouts 7) | duplicates suppressed 8 | corrupted dropped 1 | goodput 2.77 bytes/tick
 wrote outputs/fixed_window.svg and outputs/aimd_window.svg
 ```
@@ -118,7 +68,7 @@ wrote outputs/fixed_window.svg and outputs/aimd_window.svg
 ```text
 TCP Reliable Transport Simulator — seeded benchmark
 payload: 310 bytes | seed 42
-fixed window: 77 ticks, 38 packets sent, 18 retransmissions, goodput 4.55 bytes/tick
+fixed window: 77 ticks, 38 packets sent, 18 retransmissions, goodput 4.03 bytes/tick
 AIMD window:  112 ticks, 34 packets sent, 14 retransmissions, goodput 2.77 bytes/tick
   PASS  fixed_delivers_exactly
   PASS  aimd_delivers_exactly
