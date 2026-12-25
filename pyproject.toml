@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tcp-transport-simulator"
+version = "1.0.0"
+description = "TCP-style reliable transport simulator from scratch: sliding-window delivery with sequence numbers, cumulative ACKs, timeout retransmission, duplicate suppression and in-order buffering over a seeded lossy channel (loss, duplication, reordering, corruption), a CRC-16 checksum from scratch, and a fixed-window vs AIMD congestion-control comparison. Standard library only, fully offline, no sockets, fictional data only."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []
+
+[project.scripts]
+tcpsim = "tcpsim.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
