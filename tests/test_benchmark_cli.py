@@ -48,4 +48,5 @@ def test_window_svg_is_standalone():
 def test_format_result_reports_ok():
     result = run_transfer(b"abc123", policy=FixedWindow(2), seed=2)
     text = format_result("demo", result, b"abc123")
+        assert "[OK]" in text
     assert "goodput" in text
