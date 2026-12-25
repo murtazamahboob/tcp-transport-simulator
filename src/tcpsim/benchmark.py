@@ -29,7 +29,7 @@ def run_benchmark(seed: int = 42) -> dict:
     clean = ChannelConfig(loss_rate=0.0, dup_rate=0.0, corruption_rate=0.0,
                           base_delay=1, jitter=0)
 
-    fixed = run_transfer(DEMO_PAYLOAD, policy=FixedWindow(4), channel_config=clean, seed=seed)
+    fixed = run_transfer(DEMO_PAYLOAD, policy=FixedWindow(4), channel_config=lossy, seed=seed)
     aimd = run_transfer(DEMO_PAYLOAD, policy=AIMDWindow(), channel_config=lossy, seed=seed)
     repeat = run_transfer(DEMO_PAYLOAD, policy=FixedWindow(4), channel_config=lossy, seed=seed)
     lossless = run_transfer(DEMO_PAYLOAD, policy=FixedWindow(4), channel_config=clean, seed=seed)
@@ -70,7 +70,7 @@ def run_benchmark(seed: int = 42) -> dict:
 def format_benchmark(report: dict) -> str:
     lines = [
         "TCP Reliable Transport Simulator — seeded benchmark",
-        f"payload: {report['payload_bytes']} bytes | seed {seed}",
+        f"payload: {report['payload_bytes']} bytes | seed {report['seed']}",
         f"fixed window: {report['fixed']['ticks']} ticks, "
         f"{report['fixed']['packets_sent']} packets sent, "
         f"{report['fixed']['retransmissions']} retransmissions, "
