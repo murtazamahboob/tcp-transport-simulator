@@ -166,7 +166,7 @@ def run_transfer(
         packets_sent=packets_sent,
         retransmissions=retransmissions,
         duplicates_suppressed=duplicates_suppressed,
-        corrupted_dropped=duplicates_suppressed,
+        corrupted_dropped=corrupted_dropped,
         timeouts=timeouts,
         completed=completed,
         window_trace=window_trace,
